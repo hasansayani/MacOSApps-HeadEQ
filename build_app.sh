@@ -11,14 +11,19 @@ else
   BUILD="0"; COMMIT="nogit"
 fi
 
-swift build -c release --product HeadEQ
-swift build -c release --product make-icon
-BIN_DIR="$(swift build -c release --show-bin-path)"
+# Privacy: replace this folder's absolute path (which contains the builder's
+# username) with "." in everything the compiler embeds in the binary.
+PREFIX_MAP=(-Xswiftc -file-prefix-map -Xswiftc "$PWD=.")
+swift build -c release "${PREFIX_MAP[@]}" --product HeadEQ
+swift build -c release "${PREFIX_MAP[@]}" --product make-icon
+BIN_DIR="$(swift build -c release "${PREFIX_MAP[@]}" --show-bin-path)"
 APP="build/HeadEQ.app"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/docs"
 cp "$BIN_DIR/HeadEQ" "$APP/Contents/MacOS/HeadEQ"
+# Privacy + size: drop debug symbols, which record the build machine's object-file paths.
+strip -S "$APP/Contents/MacOS/HeadEQ"
 
 # App icon
 ICONSET="build/HeadEQ.iconset"
