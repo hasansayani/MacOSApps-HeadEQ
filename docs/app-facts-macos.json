@@ -1,22 +1,22 @@
 {
-  "version": "0.6.1",
+  "version": "0.7.0",
   "min_os": "14.2",
   "tests": {
-    "passed": 82,
+    "passed": 83,
     "failed": 0,
     "skipped": 1,
     "suites": 18
   },
   "coverage": {
-    "lines_pct": 90.3,
+    "lines_pct": 90.4,
     "functions_pct": 83.5
   },
   "size": {
-    "app_bytes": 5641773,
+    "app_bytes": 5208646,
     "slices": {
-      "arm64": 4521232
+      "arm64": 4085552
     },
-    "download_bytes": 2241313
+    "download_bytes": 2178845
   },
   "signing": {
     "signature": "Ad-hoc",
@@ -46,20 +46,20 @@
     "idle_memory_mb": 113.4,
     "threads": 7
   },
-  "date": "2026-11-04",
-  "machine": "Apple M5, macOS 27.0.1",
+  "date": "2026-12-08",
+  "machine": "Apple M5, macOS 27.2.1",
   "code": {
     "Core logic (EQCore)": {
       "files": 25,
-      "code": 2060,
-      "comments": 251,
-      "blank": 265
+      "code": 2082,
+      "comments": 262,
+      "blank": 269
     },
     "App": {
-      "files": 28,
-      "code": 4338,
-      "comments": 132,
-      "blank": 451
+      "files": 29,
+      "code": 4422,
+      "comments": 153,
+      "blank": 462
     },
     "Icon art & tool": {
       "files": 2,
@@ -69,9 +69,9 @@
     },
     "Tests": {
       "files": 12,
-      "code": 786,
-      "comments": 20,
-      "blank": 99
+      "code": 819,
+      "comments": 26,
+      "blank": 101
     }
   },
   "security": {

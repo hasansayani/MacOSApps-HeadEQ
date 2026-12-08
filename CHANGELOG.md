@@ -2,6 +2,14 @@
 
 All notable changes to HeadEQ. Versions follow [Semantic Versioning](https://semver.org); the version lives in `VERSION`, and the build number is the git commit count.
 
+## [0.7.0] — 2026-12-08
+### Added
+- **Lagoon Glass theme** (Theme menu ▸ Glass): translucent glass panels on a teal-tinted background with soft colour light, in light and dark mode. Uses the system Liquid Glass material on macOS 26 and later, and a frosted material on macOS 14–15. With Reduce Transparency on, panels become solid. Glass tokens live in `EQCore` (`GlassStyle`) so other platforms can draw the same look.
+### Changed
+- Glass panels draw their shadow on a static shape and the background glows render once, so a running visualizer doesn't redraw them every frame.
+### Security / privacy
+- Builds no longer embed the build machine's folder paths (which include the username): `build_app.sh` maps the source path to `.` and strips debug symbols. The app binary is also smaller.
+
 ## [0.6.1] — 2026-11-04
 ### Added
 - **Player skins**: Classic Base, Modern, Bento, Green LCD and Ice Steel themes with an LED-ladder spectrum (Winamp-style looks).

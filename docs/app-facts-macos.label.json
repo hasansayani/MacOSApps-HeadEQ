@@ -8,7 +8,7 @@
   {
    "op": "text",
    "dy": 16,
-   "left": "HeadEQ 0.6.1 · System-wide headphone EQ for macOS",
+   "left": "HeadEQ 0.7.0 · System-wide headphone EQ for macOS",
    "size": 13,
    "weight": 400
   },
@@ -48,7 +48,7 @@
   {
    "op": "row",
    "name": "Installed size",
-   "value": "5.4 MB",
+   "value": "5.0 MB",
    "bold": true,
    "indent": 0,
    "line": true
@@ -56,7 +56,7 @@
   {
    "op": "row",
    "name": "Apple silicon slice",
-   "value": "4.3 MB",
+   "value": "3.9 MB",
    "bold": false,
    "indent": 14,
    "line": true
@@ -88,12 +88,12 @@
   {
    "op": "heading",
    "name": "Code",
-   "right": "67 files"
+   "right": "68 files"
   },
   {
    "op": "row",
    "name": "Lines of code",
-   "value": "7,279",
+   "value": "7,418",
    "bold": true,
    "indent": 0,
    "line": true
@@ -101,7 +101,7 @@
   {
    "op": "row",
    "name": "Core logic (EQCore)",
-   "value": "2,060",
+   "value": "2,082",
    "bold": false,
    "indent": 14,
    "line": true
@@ -109,7 +109,7 @@
   {
    "op": "row",
    "name": "App",
-   "value": "4,338",
+   "value": "4,422",
    "bold": false,
    "indent": 14,
    "line": true
@@ -125,7 +125,7 @@
   {
    "op": "row",
    "name": "Tests",
-   "value": "786",
+   "value": "819",
    "bold": false,
    "indent": 14,
    "line": true
@@ -133,7 +133,7 @@
   {
    "op": "row",
    "name": "Comment lines",
-   "value": "416  (5% of code)",
+   "value": "454  (6% of code)",
    "bold": false,
    "indent": 0,
    "line": true
@@ -162,7 +162,7 @@
   {
    "op": "row",
    "name": "Tests passing",
-   "value": "82/82  (100%)",
+   "value": "83/83  (100%)",
    "bold": true,
    "indent": 0,
    "line": true
@@ -186,7 +186,7 @@
   {
    "op": "row",
    "name": "Core logic line coverage",
-   "value": "90.3%",
+   "value": "90.4%",
    "bold": true,
    "indent": 0,
    "line": true
@@ -526,7 +526,7 @@
   },
   {
    "op": "para",
-   "text": "Measured 2026-11-04 on Apple M5, macOS 27.0.1.",
+   "text": "Measured 2026-12-08 on Apple M5, macOS 27.2.1.",
    "size": 9.5,
    "bold_prefix": null
   }
