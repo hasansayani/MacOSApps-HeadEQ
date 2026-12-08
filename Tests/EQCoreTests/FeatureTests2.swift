@@ -122,10 +122,51 @@ final class ThemeTests: XCTestCase {
         let skins = ThemePalette.all.filter { $0.group == "Player skins" }
         XCTAssertEqual(skins.count, 5)
         XCTAssertTrue(skins.allSatisfy { $0.retro && $0.isDark })
-        XCTAssertEqual(ThemePalette.groups, ["HeadEQ", "Player skins"])
+        XCTAssertEqual(ThemePalette.groups, ["HeadEQ", "Glass", "Player skins"])
         // Classic base runs green (quiet) → red (loud), like the original spectrum analyser.
         let classic = ThemePalette.named("skin-classic")
         XCTAssertEqual(classic.gradient.first, "#18B818")
         XCTAssertEqual(classic.gradient.last, "#E01010")
+    }
+
+    func testLagoonGlassTheme() {
+        let lagoon = ThemePalette.named("lagoon")
+        XCTAssertEqual(lagoon.name, "Lagoon Glass")
+        XCTAssertEqual(lagoon.group, "Glass")
+        // Follows the system light/dark appearance instead of forcing dark.
+        XCTAssertFalse(lagoon.isDark)
+        XCTAssertFalse(lagoon.retro)
+        let glass = try! XCTUnwrap(lagoon.glass)
+        XCTAssertEqual(glass, .lagoon)
+        // Ground is tinted, never grey (R, G, B not all equal), in both modes.
+        for hex in [glass.ground.light, glass.ground.dark] {
+            let v = UInt64(hex.dropFirst(), radix: 16)!
+            XCTAssertFalse((v >> 16) & 0xFF == (v >> 8) & 0xFF && (v >> 8) & 0xFF == v & 0xFF, hex)
+        }
+        XCTAssertTrue((2...3).contains(glass.blobs.count))
+        // Every token is a valid #RRGGBB colour.
+        let tokens = [glass.ground, glass.accent, glass.accentInk] + glass.blobs
+        for hex in tokens.flatMap({ [$0.light, $0.dark] }) {
+            XCTAssertTrue(hex.hasPrefix("#") && hex.count == 7 && UInt64(hex.dropFirst(), radix: 16) != nil, hex)
+        }
+        // Text-safe accent: ink passes WCAG AA (4.5:1) against the light ground.
+        XCTAssertGreaterThanOrEqual(contrast(glass.accentInk.light, glass.ground.light), 4.5)
+        XCTAssertGreaterThanOrEqual(contrast(glass.accentInk.dark, glass.ground.dark), 4.5)
+        // Other themes are unaffected.
+        XCTAssertNil(ThemePalette.named("classic").glass)
+    }
+
+    /// WCAG 2 contrast ratio between two "#RRGGBB" colours.
+    private func contrast(_ a: String, _ b: String) -> Double {
+        func luminance(_ hex: String) -> Double {
+            let v = UInt64(hex.dropFirst(), radix: 16)!
+            let channels = [(v >> 16) & 0xFF, (v >> 8) & 0xFF, v & 0xFF].map { c -> Double in
+                let s = Double(c) / 255
+                return s <= 0.03928 ? s / 12.92 : pow((s + 0.055) / 1.055, 2.4)
+            }
+            return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+        }
+        let (l1, l2) = (luminance(a), luminance(b))
+        return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
     }
 }

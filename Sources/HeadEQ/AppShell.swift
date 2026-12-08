@@ -137,11 +137,7 @@ struct ContentView: View {
                 .frame(maxWidth: 1200, alignment: .leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .background {
-                if let bg = theme.background {
-                    LinearGradient(colors: bg, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
-                }
-            }
+            .background { ThemeBackground(theme: theme) }
             .toolbar { toolbar }
             .navigationTitle("HeadEQ")
         }

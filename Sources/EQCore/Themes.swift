@@ -1,3 +1,32 @@
+/// A colour that differs between light and dark appearance (hex "#RRGGBB").
+public struct AppearanceColor: Hashable, Sendable {
+    public var light: String
+    public var dark: String
+    public init(light: String, dark: String) { self.light = light; self.dark = dark }
+}
+
+/// Tokens for a "glass" design language: translucent panels over a tinted
+/// ground with soft colour blobs behind them. Kept as plain data so an iOS or
+/// other port can draw the same look. Values are from Lagoon Glass (DESIGN.md).
+public struct GlassStyle: Hashable, Sendable {
+    /// Window background. Tinted, never grey.
+    public var ground: AppearanceColor
+    /// Bright accent: fills only (toggles, selected segments, progress).
+    public var accent: AppearanceColor
+    /// Accent for text and icons. Passes WCAG AA on the glass, unlike the bright accent.
+    public var accentInk: AppearanceColor
+    /// 2–3 soft colour blobs behind the glass.
+    public var blobs: [AppearanceColor]
+
+    public static let lagoon = GlassStyle(
+        ground: AppearanceColor(light: "#DFF5F0", dark: "#04191A"),
+        accent: AppearanceColor(light: "#0FBF9F", dark: "#2EE6C4"),
+        accentInk: AppearanceColor(light: "#00735F", dark: "#2EE6C4"),
+        blobs: [AppearanceColor(light: "#0FBF9F", dark: "#2EE6C4"),   // accent
+                AppearanceColor(light: "#1E9BF0", dark: "#5CC2FF"),   // blue
+                AppearanceColor(light: "#A855F7", dark: "#C69BFF")])  // purple
+}
+
 /// Colour themes as plain hex data so every platform UI renders the same palette.
 public struct ThemePalette: Identifiable, Hashable, Sendable {
     public var id: String
@@ -8,6 +37,9 @@ public struct ThemePalette: Identifiable, Hashable, Sendable {
     /// Retro player skin: vertical LED-style spectrum (green → yellow → red) drawn in segments.
     public var retro = false
     public var group = "HeadEQ"
+    /// Glass design language. Non-nil = glass panels on a tinted ground, following
+    /// the system light/dark appearance (`background` stays nil).
+    public var glass: GlassStyle? = nil
     public var isDark: Bool { background != nil }
 
     public static let all: [ThemePalette] = [
@@ -19,6 +51,11 @@ public struct ThemePalette: Identifiable, Hashable, Sendable {
         ThemePalette(id: "ocean", name: "Ocean", accent: "#00B4D8", gradient: ["#90E0EF", "#00B4D8", "#0077B6"], background: nil),
         ThemePalette(id: "forest", name: "Forest", accent: "#40916C", gradient: ["#B7E4C7", "#52B788", "#2D6A4F"], background: nil),
         ThemePalette(id: "mono", name: "Graphite", accent: "#8E8E93", gradient: ["#D1D1D6", "#8E8E93", "#48484A"], background: nil),
+
+        // Glass design languages: translucent panels, light and dark mode.
+        ThemePalette(id: "lagoon", name: "Lagoon Glass", accent: "#0FBF9F",
+                     gradient: ["#2EE6C4", "#0FBF9F", "#1E9BF0", "#A855F7"],
+                     background: nil, group: "Glass", glass: .lagoon),
 
         // Classic desktop-player skins (Winamp-style looks; not affiliated with Winamp).
         ThemePalette(id: "skin-classic", name: "Classic Base", accent: "#00D800",

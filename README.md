@@ -110,7 +110,7 @@ The two preset layers stack:
 - **Custom headphones**: create profiles from scratch, or "Customize…" a built-in one. Each profile is a set of parametric filters (peak and shelf, with frequency, gain and Q), plus device-name keywords for auto-detect. You hear changes live while the editor is open.
 - **Your presets**: Save As, Rename and Delete. Moving a slider updates the selected preset of your own automatically.
 - **Visualizer**: shows the processed output as Bars, Spectrum or Wave, with the EQ curve drawn on top.
-- **Themes**: Classic, Neon Rave, Synthwave, Ember, Sunset, Ocean, Forest, Graphite.
+- **Themes**: Classic, Neon Rave, Synthwave, Ember, Sunset, Ocean, Forest, Graphite; **Lagoon Glass** (translucent glass panels on a teal-tinted background, light and dark mode; uses Liquid Glass on macOS 26 and later); and the retro Player skins.
 - **Output fine-tuning** (applied after the EQ, in this order):
   1. L/R swap
   2. Crossfeed (amount and cutoff)
@@ -133,13 +133,14 @@ Sources/EQCore/    Portable core: pure Swift, no Apple frameworks (only libc mat
   OutputSettings.swift Post-EQ output stage parameters
   PresetGenerator.swift Description → preset (offline, rule-based)
   Spectrum.swift     Sample ring + pure-Swift FFT spectrum analyzer
-  Themes.swift       Colour palettes as hex data (shared by every platform UI)
+  Themes.swift       Colour palettes and glass design tokens as hex data (shared by every platform UI)
   AutoEQ.swift       AutoEQ index/ParametricEQ parsing, search, export, name→profile helpers
   TuningSource.swift Provenance of every tuning
   HearingProtection.swift Spike guard, level cap, exposure (dose) meter
   BackgroundSounds.swift Ambient-sound model + backend protocol (macOS drives the system feature)
   AudioBackend.swift Protocol each platform implements + OutputDevice model
 Sources/HeadEQ/    macOS app: Core Audio tap backend + SwiftUI UI + menu bar
+  GlassTheme.swift   Lagoon Glass: glass panels, tinted background, fallbacks
 Tests/EQCoreTests/ DSP and preset tests
 ```
 

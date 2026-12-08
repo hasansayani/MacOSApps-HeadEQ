@@ -15,6 +15,9 @@ struct AppTheme {
     var accent: Color { Color(hex: palette.accent) }
     var gradient: [Color] { palette.gradient.map(Color.init(hex:)) }
     var background: [Color]? { palette.background?.map(Color.init(hex:)) }
+    /// Colour for tinted controls and accent text. Glass themes use the darker
+    /// "ink" accent so text stays readable (WCAG AA) on the light ground.
+    var tint: Color { palette.glass.map { Color($0.accentInk) } ?? accent }
 
     static func named(_ id: String) -> AppTheme { AppTheme(palette: .named(id)) }
 }
@@ -30,14 +33,29 @@ extension EnvironmentValues {
 struct Themed: ViewModifier {
     let theme: AppTheme
     func body(content: Content) -> some View {
-        content
+        let styled = content
             .environment(\.theme, theme)
-            .tint(theme.accent)
-            .background {
-                if let bg = theme.background {
-                    LinearGradient(colors: bg, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
-                }
-            }
+            .tint(theme.tint)
+            .background { ThemeBackground(theme: theme) }
             .preferredColorScheme(theme.palette.isDark ? .dark : nil)
+        if let glass = theme.palette.glass {
+            styled.groupBoxStyle(GlassGroupBoxStyle(style: glass))
+        } else {
+            styled
+        }
+    }
+}
+
+/// The window background for a theme: a gradient for dark themes, the tinted
+/// glass ground for glass themes, nothing (system default) otherwise.
+struct ThemeBackground: View {
+    let theme: AppTheme
+
+    var body: some View {
+        if let glass = theme.palette.glass {
+            GlassBackground(style: glass)
+        } else if let bg = theme.background {
+            LinearGradient(colors: bg, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+        }
     }
 }

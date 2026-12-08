@@ -25,6 +25,8 @@ The sidebar has pages; every page uses two columns:
 
 The toolbar (on every page) holds the output device, color theme and the master switch.
 
+The **Lagoon Glass** theme (under *Glass* in the Theme menu) turns every panel into translucent glass over a teal-tinted background. It follows your Mac's light or dark mode. On macOS 26 and later it uses Apple's Liquid Glass; on earlier versions it uses a frosted look. If *Reduce transparency* is on in Accessibility settings, panels are solid instead.
+
 ## Headphones
 
 A headphone profile corrects your headphones' own frequency response toward a neutral target, so every preset sounds as intended.
